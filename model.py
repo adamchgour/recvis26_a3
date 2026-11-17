@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pandas as pd
 import torch
 import torch.nn as nn
@@ -73,7 +75,7 @@ def run_epoch(model, loader, optimizer, device, scaler=None):
     return {"loss": total_loss / total, "accuracy": total_correct / total}
 
 
-def train(model, train_loader, validation_loader, epochs=10, lr=3e-4, weight_decay=1e-4, device=None):
+def train(model, train_loader, validation_loader, epochs=10, lr=3e-4, weight_decay=1e-4, device=None, output_dir=None, cosine=False):
     """Train a model, restore its best validation weights, and return metrics."""
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
@@ -82,6 +84,7 @@ def train(model, train_loader, validation_loader, epochs=10, lr=3e-4, weight_dec
         lr=lr,
         weight_decay=weight_decay,
     )
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs) if cosine else None
     scaler = GradScaler(device.type, enabled=device.type == "cuda")
     best_accuracy, best_state, history = -1.0, None, []
     for epoch in range(1, epochs + 1):
@@ -89,18 +92,26 @@ def train(model, train_loader, validation_loader, epochs=10, lr=3e-4, weight_dec
         validation_metrics = run_epoch(model, validation_loader, None, device)
         row = {
             "epoch": epoch,
+            "lr": optimizer.param_groups[0]["lr"],
             **{f"train_{key}": value for key, value in train_metrics.items()},
             **{f"val_{key}": value for key, value in validation_metrics.items()},
         }
         history.append(row)
         print(
             f"epoch {epoch:02d}: train_acc={row['train_accuracy']:.4f}, "
-            f"val_acc={row['val_accuracy']:.4f}"
+            f"val_acc={row['val_accuracy']:.4f}", flush=True
         )
         if validation_metrics["accuracy"] > best_accuracy:
             best_accuracy = validation_metrics["accuracy"]
             best_state = {
                 key: value.detach().cpu().clone() for key, value in model.state_dict().items()
             }
+        if output_dir is not None:
+            destination = Path(output_dir)
+            pd.DataFrame(history).to_csv(destination / "history.csv", index=False)
+            if validation_metrics["accuracy"] == best_accuracy:
+                torch.save(best_state, destination / "best_state.pth")
+        if scheduler is not None:
+            scheduler.step()
     model.load_state_dict(best_state)
     return pd.DataFrame(history)

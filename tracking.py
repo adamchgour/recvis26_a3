@@ -25,7 +25,7 @@ def start_run(output, args, files):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     packages = {}
-    for name in ('torch', 'torchvision', 'numpy', 'pandas', 'pillow', 'timm', 'open-clip-torch'):
+    for name in ('torch', 'torchvision', 'numpy', 'pandas', 'pillow', 'timm', 'open-clip-torch', 'transformers', 'tokenizers', 'sentencepiece'):
         try:
             packages[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:

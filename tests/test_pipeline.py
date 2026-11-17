@@ -76,13 +76,16 @@ def test_supervised_cli_end_to_end(tmp_path):
     pd.DataFrame({'id': [7,11,22], 'label': [0,0,0]}).to_csv(data / 'sample_submission.csv', index=False)
     output = tmp_path / 'run'
     subprocess.run([sys.executable, 'main.py', '--data', str(data), '--output', str(output),
-                    '--epochs', '1', '--batch-size', '2', '--workers', '0', '--device', 'cpu'],
+                    '--epochs', '2', '--cosine', '--batch-size', '2', '--workers', '0', '--device', 'cpu'],
                    check=True, capture_output=True, env={**os.environ, 'OMP_NUM_THREADS': '2'}, timeout=90)
     submission = pd.read_csv(output / 'submission.csv')
     assert submission.id.tolist() == [7,11,22]
     assert submission.label.between(0,9).all()
     assert (output / 'run.json').exists()
     assert (output / 'model.pth').exists()
+    assert (output / 'best_state.pth').exists()
+    history = pd.read_csv(output / 'history.csv')
+    assert len(history) == 2 and history.lr.iloc[1] < history.lr.iloc[0]
 
 
 def test_feature_runner_end_to_end_and_cache(tmp_path, monkeypatch):

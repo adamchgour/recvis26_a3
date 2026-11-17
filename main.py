@@ -52,6 +52,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--augmentation", choices=("standard", "augmix"), default="standard")
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    parser.add_argument("--cosine", action="store_true")
+    parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -78,6 +80,7 @@ def main() -> None:
                                  ("train.npz", "validation.npz", "test.npz", "sample_submission.csv")])
     started = time.monotonic()
     set_seed(args.seed)
+    torch.set_num_threads(args.threads)
 
     image_size = args.image_size or (224 if args.pretrained or args.model == "vit_b_16" else 32)
     device = device_for(args.device)
@@ -103,6 +106,8 @@ def main() -> None:
         lr=args.lr,
         weight_decay=args.weight_decay,
         device=device,
+        output_dir=args.output,
+        cosine=args.cosine,
     )
     history_path = args.output / "history.csv"
     history.to_csv(history_path, index=False)

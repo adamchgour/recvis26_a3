@@ -44,6 +44,7 @@ Use new output directory names if originals already exist. Default cache locatio
 | Run | Competition accuracy | Rank | Source |
 |---|---:|---:|---|
 | dinov2-s14-full-baseline | approximately 79% | 57th | User-reported on 2026-11-17 |
+| clip-zero-full-baseline | 89.474% | 55th | User-reported on 2026-11-17 |
 
 Exact upload time, Kaggle submission ID, and unrounded score were not supplied. The user also reported approximately 88% immediately above and 98% at the top; these are context, not independently verified results. Preserve unsuccessful experiments alongside successful ones.
 
@@ -82,7 +83,7 @@ Next experiment: frozen OpenCLIP ViT-B/32 (`laion2b_s34b_b79k`) zero-shot classi
 
 Run: `clip-zero-full-baseline`. Full validation accuracy: **93.70%** on all 10,000 validation images. No train labels were used for fitting or prompt selection. Executed on MPS in 6.6 minutes, batch size 64, seed 42.
 
-Submission: `runs/clip-zero-full-baseline/submission.csv`, verified to contain all 51,077 test IDs in the expected order and integer labels 0–9. SHA-256: `1d90a3c2401c66ff9da84a4215c0f70f7c6d441f91a6f8f393c52dc657251e4a`. Competition score pending; no upload was performed by the agent.
+Submission: `runs/clip-zero-full-baseline/submission.csv`, verified to contain all 51,077 test IDs in the expected order and integer labels 0–9. SHA-256: `1d90a3c2401c66ff9da84a4215c0f70f7c6d441f91a6f8f393c52dc657251e4a`. The user subsequently reported a competition accuracy of **89.474%**, rank **55th**. No upload was performed by the agent.
 
 CLIP and DINOv2 agree on 78.76% of test predictions. Disagreement indicates different predictions, not evidence that either is correct. Despite the lower clean validation accuracy, this submission tests the hypothesis of better synthetic-domain transfer. Record the actual competition result before drawing conclusions.
 
@@ -91,3 +92,11 @@ HF_HUB_OFFLINE=1 python experiment.py --encoder clip --method zero-shot --prompt
 ```
 
 Exact prompt templates, transform, package versions, source and data hashes, validation confusion matrix, and file verification are in `experiments/records/clip-zero-full-baseline/`. The CSV and full score arrays remain local.
+
+## 2026-11-17 — ResNet augmentation comparison, then SigLIP 2
+
+Predeclared ResNet protocol: two from-scratch CIFAR-stem ResNet-18 runs, standard crop/flip versus torchvision AugMix (without JSD consistency loss). Both use all 50,000 training examples, the supplied separate 10,000 validation examples, seed 42, 32px inputs, AdamW LR 0.001, weight decay 0.0005, batch size 256, and a 20-epoch cosine schedule. Select the best epoch by clean validation accuracy. This bounded budget is not a convergence claim or a reproduction of a published ResNet/AugMix result. Save history and best weights after every epoch.
+
+Then evaluate zero-shot SigLIP 2 Base/16 at 224px, OpenCLIP model `ViT-B-16-SigLIP2`, weights `webli`, checkpoint `timm/ViT-B-16-SigLIP2`. Use the same fixed five-template prompt ensemble as CLIP, without fitting on CIFAR labels. The checkpoint provides its own tokenizer (64-token context) and squash/bicubic/0.5-normalization image transform. Classification uses normalized image/text similarities; the shared positive logit scale, shared bias, and sigmoid are monotonic and do not change top-1 class selection. Scores saved here are similarities, not calibrated probabilities.
+
+Sources: [converted checkpoint and usage](https://huggingface.co/timm/ViT-B-16-SigLIP2), [original Google model](https://huggingface.co/google/siglip2-base-patch16-224), [paper](https://arxiv.org/abs/2502.14786). Pretraining data: WebLI. Checkpoint license: Apache-2.0. Results and competition improvement will only be claimed once measured; competition scores require user uploads.

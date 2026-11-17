@@ -85,3 +85,25 @@ Project repository: [adamchgour/recvis26_a3](https://github.com/adamchgour/recvi
 The supplied challenge permits open-source models, pretrained checkpoints, and external data when documented in the report. It prohibits proprietary/API-only models and obtaining, reconstructing, or manually annotating hidden test labels. These are challenge requirements from the starter, not additional requests from the user. All implemented model methods run locally using open pretrained checkpoints; see research notes for their sources. Pretraining datasets may contain benchmark overlap that we cannot audit here.
 
 Starter: [RecVis 2026 assignment](https://github.com/fcendra-enpc/recvis26_a3), adapted from [RecVis 2024](https://github.com/willowsierra/recvis24_a3). Source dataset: [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html), Alex Krizhevsky, Vinod Nair, Geoffrey Hinton.
+
+## ResNet versus SigLIP 2 follow-up
+
+The CLIP zero-shot submission scored **89.474% (55th)** according to the user's Kaggle result, compared with approximately 79% for DINOv2. These competition results are recorded separately from clean validation.
+
+Matched, bounded ResNet runs (from scratch, 32px, full training split):
+
+```bash
+python main.py --output runs/resnet18-standard-20ep --epochs 20 --lr 0.001 --weight-decay 0.0005 --cosine --batch-size 256 --workers 2 --device mps
+python main.py --output runs/resnet18-augmix-20ep --epochs 20 --lr 0.001 --weight-decay 0.0005 --cosine --batch-size 256 --workers 2 --device mps --augmentation augmix
+```
+
+`history.csv` and `best_state.pth` are written each epoch. The final model restores the best validation epoch before test inference. These intermediate files are recovery artifacts, not a full optimizer-resume implementation. Use `--device cuda` on the cluster.
+
+SigLIP 2 is supported through the existing OpenCLIP backend, using its own model-specific preprocessing and tokenizer:
+
+```bash
+python scripts/download_weights.py siglip2
+HF_HUB_OFFLINE=1 python experiment.py --encoder clip --clip-model ViT-B-16-SigLIP2 --clip-weights webli --method zero-shot --prompts ensemble --device mps --batch-size 32 --output runs/siglip2-zero-full --submit
+```
+
+The saved zero-shot scores are cosine similarities, not probabilities. No CIFAR classifier fitting is used. See the experiment log for actual outcomes; a method's name or clean validation score does not establish a competition improvement.
