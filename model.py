@@ -40,6 +40,7 @@ def freeze_backbone(model) -> None:
     """Freeze all parameters except the classification head."""
     for parameter in model.parameters():
         parameter.requires_grad = False
+    model._linear_probe = True
     head = model.fc if hasattr(model, "fc") else model.heads
     for parameter in head.parameters():
         parameter.requires_grad = True
@@ -48,6 +49,10 @@ def freeze_backbone(model) -> None:
 def run_epoch(model, loader, optimizer, device, scaler=None):
     training = optimizer is not None
     model.train(training)
+    if training and getattr(model, "_linear_probe", False):
+        # Frozen BatchNorm running statistics and dropout must stay frozen too.
+        model.eval()
+        (model.fc if hasattr(model, "fc") else model.heads).train()
     criterion = nn.CrossEntropyLoss()
     total_loss = total_correct = total = 0
     amp = device.type == "cuda"

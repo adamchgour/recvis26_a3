@@ -1,0 +1,69 @@
+{
+  "started_utc": "2026-11-17T11:45:38.050233+00:00",
+  "args": {
+    "data": "data",
+    "output": "runs/resnet18-ridge-pilot",
+    "cache": ".cache/features",
+    "encoder": "resnet18",
+    "timm_model": "vit_small_patch14_dinov2.lvd142m",
+    "clip_model": "ViT-B-32",
+    "clip_weights": "laion2b_s34b_b79k",
+    "method": "ridge",
+    "prompts": "ensemble",
+    "image_size": 224,
+    "alphas": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "batch_size": 32,
+    "workers": 0,
+    "threads": 4,
+    "limit": 2000,
+    "seed": 42,
+    "device": "auto",
+    "proxies": true,
+    "submit": false
+  },
+  "command": [
+    "experiment.py",
+    "--encoder",
+    "resnet18",
+    "--limit",
+    "2000",
+    "--batch-size",
+    "32",
+    "--output",
+    "runs/resnet18-ridge-pilot",
+    "--proxies"
+  ],
+  "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "timm": "1.0.31",
+    "open-clip-torch": "4.2.2"
+  },
+  "git_commit": "92aad957eb112dc99d62038bd2858cab3c14636e",
+  "git_status": "M .gitignore\n M data.py\n M model.py\n M requirements.txt\n?? docs/\n?? experiment.py\n?? experiments/\n?? pytest.ini\n?? requirements-lock-macos.txt\n?? scripts/\n?? tests/\n?? tracking.py",
+  "data_sha256": {
+    "data/train.npz": "95b5a19bd5421d63639731d53b9a4674e71e7441dddaaf42230d0d84a6a6b951",
+    "data/validation.npz": "895841cd299cda8c9254602de349b731b9c766b9fc3030549707f1a3a73f2582"
+  },
+  "source_sha256": {
+    "data.py": "86beffd5d813a4d097cf0f97ee17973a6fcda1235e160a272d45cf2c9cd7e294",
+    "experiment.py": "48d135c81318a6c72f23b2f715e4a062d9d5ada5e3fafc57d65236e150519f27",
+    "main.py": "3ff526e4ca9065ca2625bd4fc12b5d465c77845f8f9cb9893cfef0000b16d297",
+    "model.py": "5d6d1ee2211cb6c7efad306cc2446109b94a8d7c72f4d63d6f168d4ec0a62ac0",
+    "tracking.py": "918ac5252bc7cb49fdc1de7a3eec20494dcd68432b2bc2bb62e19f5669bdee22",
+    "scripts/audit_data.py": "f967fcd7bb936735f3dadd9c189dd92257e205693cfdcbf63135c1d7d7bd075e",
+    "scripts/download_weights.py": "bb65b64b2484381d4bbbd8ffa5d9d92b8d315c155ef755cc0bd25f268f865d6a",
+    "scripts/summarize.py": "73de1d44c42b33802d865c4aeac0eed6792c62bdb4cd204f8d60f45e9444557f"
+  }
+}

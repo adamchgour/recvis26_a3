@@ -1,0 +1,5 @@
+run,encoder,method,seed,subset,validation_n,val_accuracy,elapsed_seconds,device,git_commit
+clip-photo-pilot,clip,zero-shot,42,True,2000,0.9345,4.084448541980237,cpu,92aad957eb112dc99d62038bd2858cab3c14636e
+clip-zero-pilot,clip,zero-shot,42,True,2000,0.931,87.41649454203434,cpu,92aad957eb112dc99d62038bd2858cab3c14636e
+dinov2-ridge-pilot,timm,ridge,42,True,2000,0.9635,172.65180929098278,cpu,92aad957eb112dc99d62038bd2858cab3c14636e
+resnet18-ridge-pilot,resnet18,ridge,42,True,2000,0.8325,341.0187451671809,cpu,92aad957eb112dc99d62038bd2858cab3c14636e

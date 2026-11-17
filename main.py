@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import random
+import time
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +15,8 @@ import torch
 
 from data import CLASS_NAMES, make_loaders, predict
 from model import build_model, freeze_backbone, train
+from tracking import start_run, write_json
+from experiment import device_for
 
 
 def set_seed(seed: int) -> None:
@@ -28,13 +32,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--data",
         type=Path,
-        default=Path(os.environ.get("RECVIS_INPUT_DIR", "/kaggle/input/recvis-mva-a3-2026")),
+        default=Path(os.environ.get("RECVIS_INPUT_DIR", "data")),
         help="Directory containing train.npz, validation.npz, test.npz, and sample_submission.csv.",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(os.environ.get("RECVIS_OUTPUT_DIR", ".")),
+        default=Path(os.environ.get("RECVIS_OUTPUT_DIR", "runs/supervised")),
         help="Directory for the checkpoint, history, and submission.",
     )
     parser.add_argument("--model", choices=("resnet18", "resnet50", "vit_b_16"), default="resnet18")
@@ -46,6 +50,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
+    parser.add_argument("--augmentation", choices=("standard", "augmix"), default="standard")
+    parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -68,11 +74,13 @@ def main() -> None:
         raise ValueError("--epochs must be at least 1.")
 
     validate_inputs(args.data)
-    args.output.mkdir(parents=True, exist_ok=True)
+    start_run(args.output, args, [args.data / name for name in
+                                 ("train.npz", "validation.npz", "test.npz", "sample_submission.csv")])
+    started = time.monotonic()
     set_seed(args.seed)
 
     image_size = args.image_size or (224 if args.pretrained or args.model == "vit_b_16" else 32)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = device_for(args.device)
     print(f"device={device} model={args.model} image_size={image_size} data={args.data}")
 
     train_loader, validation_loader = make_loaders(
@@ -81,6 +89,7 @@ def main() -> None:
         pretrained=args.pretrained,
         batch_size=args.batch_size,
         workers=args.workers,
+        augmentation=args.augmentation,
     )
     model = build_model(args.model, pretrained=args.pretrained, image_size=image_size)
     if args.linear_probe:
@@ -97,6 +106,13 @@ def main() -> None:
     )
     history_path = args.output / "history.csv"
     history.to_csv(history_path, index=False)
+    write_json(args.output / "metrics.json", {
+        "status": "training_completed", "device": str(device), "subset": False,
+        "validation": {"accuracy": float(history.val_accuracy.max()),
+                       "n": len(validation_loader.dataset)},
+        "elapsed_seconds": time.monotonic() - started,
+        "timing_scope": "training_and_validation_only",
+    })
 
     checkpoint_path = args.output / "model.pth"
     torch.save(
@@ -129,6 +145,11 @@ def main() -> None:
 
     submission_path = args.output / "submission.csv"
     submission.to_csv(submission_path, index=False)
+    metrics_path = args.output / "metrics.json"
+    metrics = json.loads(metrics_path.read_text())
+    metrics.update(status="completed", elapsed_seconds=time.monotonic() - started,
+                   timing_scope="training_validation_and_test_inference")
+    write_json(metrics_path, metrics)
     print(f"saved {checkpoint_path}")
     print(f"saved {history_path}")
     print(f"saved {submission_path}")
