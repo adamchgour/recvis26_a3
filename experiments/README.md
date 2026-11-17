@@ -45,6 +45,7 @@ Use new output directory names if originals already exist. Default cache locatio
 |---|---:|---:|---|
 | dinov2-s14-full-baseline | approximately 79% | 57th | User-reported on 2026-11-17 |
 | clip-zero-full-baseline | 89.474% | 55th | User-reported on 2026-11-17 |
+| resnet18-standard-20ep | approximately 45% | not supplied | User-reported on 2026-11-17 |
 
 Exact upload time, Kaggle submission ID, and unrounded score were not supplied. The user also reported approximately 88% immediately above and 98% at the top; these are context, not independently verified results. Preserve unsuccessful experiments alongside successful ones.
 
@@ -104,3 +105,7 @@ Sources: [converted checkpoint and usage](https://huggingface.co/timm/ViT-B-16-S
 ### Completed standard ResNet-18 (20 epochs)
 
 Full validation accuracy: **91.11%**, selected at epoch 19. Trained from scratch on all 50,000 images with the predeclared standard-augmentation protocol. Runtime: 67.2 minutes on MPS including validation and test inference. Verified submission: `runs/resnet18-standard-20ep/submission.csv` (51,077 rows). Competition score pending; clean accuracy is below CLIP (93.70%) and DINOv2 (96.79%), so no improvement is claimed. The matched AugMix run is still in progress; SigLIP 2 is queued after it.
+
+### Standard ResNet competition result
+
+The user reported approximately **45%** competition accuracy for `resnet18-standard-20ep`, versus 91.11% source validation: a gap of approximately 46.1 percentage points. This particular from-scratch model transfers poorly to the synthetic domain. It does not establish that every CNN or pretrained ResNet will perform similarly. Keep it as a negative control; do not prioritize more source-only tuning. Finish the already-running matched AugMix experiment and then the queued SigLIP 2 evaluation.
