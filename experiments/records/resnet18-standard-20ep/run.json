@@ -1,0 +1,68 @@
+{
+  "started_utc": "2026-11-17T17:02:17.864745+00:00",
+  "args": {
+    "data": "data",
+    "output": "runs/resnet18-standard-20ep",
+    "model": "resnet18",
+    "pretrained": false,
+    "linear_probe": false,
+    "image_size": null,
+    "epochs": 20,
+    "batch_size": 256,
+    "workers": 2,
+    "lr": 0.001,
+    "weight_decay": 0.0005,
+    "augmentation": "standard",
+    "device": "mps",
+    "cosine": true,
+    "threads": 4,
+    "seed": 42
+  },
+  "command": [
+    "main.py",
+    "--output",
+    "runs/resnet18-standard-20ep",
+    "--epochs",
+    "20",
+    "--lr",
+    "0.001",
+    "--weight-decay",
+    "0.0005",
+    "--cosine",
+    "--batch-size",
+    "256",
+    "--workers",
+    "2",
+    "--device",
+    "mps"
+  ],
+  "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "timm": "1.0.31",
+    "open-clip-torch": "4.2.2"
+  },
+  "git_commit": "63ff600696d8419995add5a4e192f42cdab1f559",
+  "git_status": "M main.py\n M model.py",
+  "data_sha256": {
+    "data/train.npz": "95b5a19bd5421d63639731d53b9a4674e71e7441dddaaf42230d0d84a6a6b951",
+    "data/validation.npz": "895841cd299cda8c9254602de349b731b9c766b9fc3030549707f1a3a73f2582",
+    "data/test.npz": "70f510c5107e247a3c6e32851e8432cfc3bd0de26f6132f9acfd78016207da91",
+    "data/sample_submission.csv": "16ded85df3246c46579c9ca717480a203b9dac25fd946558053054fb927a0045"
+  },
+  "source_sha256": {
+    "data.py": "e5a7327679a6cf5fd4034f89ec51aa8efbc81a7aafd7698ddcbc4ced86753614",
+    "experiment.py": "8cae9c888a897c656b54718e4a2046ec44472e54af5a780c6cae52fff49f15aa",
+    "main.py": "1a78cb79ab1ad374d76b1ce561ba6b76da1769d797bb0357b0776197fbfad83c",
+    "model.py": "89a8eaa0ca5e02fdd5ea3c9d45f0a662ad8966366a65cae6ee6410f74ece3280",
+    "tracking.py": "918ac5252bc7cb49fdc1de7a3eec20494dcd68432b2bc2bb62e19f5669bdee22",
+    "scripts/audit_data.py": "f967fcd7bb936735f3dadd9c189dd92257e205693cfdcbf63135c1d7d7bd075e",
+    "scripts/download_weights.py": "bb65b64b2484381d4bbbd8ffa5d9d92b8d315c155ef755cc0bd25f268f865d6a",
+    "scripts/summarize.py": "f94da2f9969b13db4897a6d1da81942ed483e2c57fd2bbfe6d5cba0ac8e82571"
+  }
+}
