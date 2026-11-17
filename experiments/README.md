@@ -46,6 +46,7 @@ Use new output directory names if originals already exist. Default cache locatio
 | dinov2-s14-full-baseline | approximately 79% | 57th | User-reported on 2026-11-17 |
 | clip-zero-full-baseline | 89.474% | 55th | User-reported on 2026-11-17 |
 | resnet18-standard-20ep | approximately 45% | not supplied | User-reported on 2026-11-17 |
+| siglip2-zero-full | approximately 90% | not supplied | User-reported on 2026-11-17 |
 
 Exact upload time, Kaggle submission ID, and unrounded score were not supplied. The user also reported approximately 88% immediately above and 98% at the top; these are context, not independently verified results. Preserve unsuccessful experiments alongside successful ones.
 
@@ -116,3 +117,7 @@ The user reported approximately **45%** competition accuracy for `resnet18-stand
 - `siglip2-zero-full`: validation accuracy **94.74%**, runtime 29.7 minutes on MPS; verified submission `runs/siglip2-zero-full/submission.csv`, SHA-256 `938646cb1833b37216860f3d36d8b681eaea0a147bd228b39b9a97d335327cd9`.
 
 AugMix improves clean validation by **0.34 percentage points** over matched standard ResNet (91.11% → 91.45%). SigLIP 2 improves clean validation by **1.04 percentage points** over CLIP zero-shot (93.70% → 94.74%). Neither comparison establishes synthetic-domain improvement: both new competition scores are pending user uploads. The ResNet 45% result is a reminder not to use clean accuracy as a target-domain guarantee. Both complete submission files contain 51,077 IDs in sample order and integer labels 0–9. No automatic Kaggle upload was made.
+
+### SigLIP 2 competition feedback
+
+The user reported approximately **90%** for `siglip2-zero-full`, versus CLIP's **89.474%**. The approximate gain is **0.5 percentage points**; the exact SigLIP score and rank were not supplied. SigLIP 2 is the current best reported model, but the rounded score does not support a precise improvement estimate. No submissions remain for the user on 2026-11-17. AugMix competition accuracy remains unknown. No additional training or submission was launched in response to this report.
