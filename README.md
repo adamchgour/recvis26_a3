@@ -78,7 +78,7 @@ See [experiment log](experiments/README.md), [results](experiments/results.csv),
 
 `scripts/cluster.slurm` is a one-GPU template; adapt account/partition and environment to your site before using `sbatch`. A T4 is sufficient for small/base frozen-feature trials. No cluster connection or job submission is configured yet.
 
-The local repository currently derives from the course starter. Publish to your own repository/fork, not the course upstream. GitHub CI runs data-free tests and does not download pretrained weights. Preserve the MIT license and acknowledge the course code. A destination repository is needed before publishing.
+Project repository: [adamchgour/recvis26_a3](https://github.com/adamchgour/recvis26_a3) (private). `origin` points to this repository; `upstream` preserves the course starter. GitHub CI runs data-free tests and does not download pretrained weights. The original MIT license and course attribution are preserved.
 
 ## Challenge constraints and attribution
 
