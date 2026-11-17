@@ -53,3 +53,17 @@ No submissions yet. For each eventual upload, record: run name, submission file 
 | contrast | 82.55% |
 
 These transformations were applied to the same 2,000 validation images without refitting the head. They measure sensitivity to the chosen operations, not synthetic-domain accuracy. Only ResNet has these diagnostics in the initial pilots.
+
+## 2026-11-17 — first full-data submission baseline
+
+Run: `dinov2-s14-full-baseline`. Frozen DINOv2 ViT-S/14 (`vit_small_patch14_dinov2.lvd142m`) at 224px with a ridge classifier fitted on all 50,000 training images. Regularization selected on the separate 10,000-image validation set: alpha **0.01**. Full validation accuracy: **96.79%**. This remains source-domain accuracy, not a synthetic-test score.
+
+Executed on the Mac GPU (MPS), batch size 64, seed 42, in 22.6 minutes. The original CPU-only probe was sandbox-limited; MPS is available outside the sandbox.
+
+Generated `runs/dinov2-s14-full-baseline/submission.csv`: all 51,077 test IDs in sample order, integer labels 0–9, verified against saved model scores. SHA-256: `5941101f7bc2b1ce800029f0f4c261df2f8fd6763e6152b71effc3110ab62efb`. No Kaggle upload has been performed; score pending. The CSV and score arrays stay local; metadata and verification are versioned.
+
+```bash
+HF_HUB_OFFLINE=1 python experiment.py --encoder timm --device mps --batch-size 64 --workers 0 --output runs/dinov2-s14-full-baseline --submit
+```
+
+Use a new output directory when reproducing; use `--device cuda` on the T4 cluster.

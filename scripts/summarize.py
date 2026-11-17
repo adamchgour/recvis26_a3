@@ -22,7 +22,7 @@ for path in sorted(a.runs.glob('*/metrics.json')):
                      git_commit=metadata['git_commit']))
 if rows:
     with a.output.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(a.output)
