@@ -109,3 +109,10 @@ Full validation accuracy: **91.11%**, selected at epoch 19. Trained from scratch
 ### Standard ResNet competition result
 
 The user reported approximately **45%** competition accuracy for `resnet18-standard-20ep`, versus 91.11% source validation: a gap of approximately 46.1 percentage points. This particular from-scratch model transfers poorly to the synthetic domain. It does not establish that every CNN or pretrained ResNet will perform similarly. Keep it as a negative control; do not prioritize more source-only tuning. Finish the already-running matched AugMix experiment and then the queued SigLIP 2 evaluation.
+
+### Completed AugMix and SigLIP 2 follow-up
+
+- `resnet18-augmix-20ep`: validation accuracy **91.45%**, runtime 65.5 minutes on MPS; verified submission `runs/resnet18-augmix-20ep/submission.csv`, SHA-256 `cddb04f9f5c363fa974c53e9ab2a5e1783835e71cc049a2f9e037b6f4f75d4e3`.
+- `siglip2-zero-full`: validation accuracy **94.74%**, runtime 29.7 minutes on MPS; verified submission `runs/siglip2-zero-full/submission.csv`, SHA-256 `938646cb1833b37216860f3d36d8b681eaea0a147bd228b39b9a97d335327cd9`.
+
+AugMix improves clean validation by **0.34 percentage points** over matched standard ResNet (91.11% → 91.45%). SigLIP 2 improves clean validation by **1.04 percentage points** over CLIP zero-shot (93.70% → 94.74%). Neither comparison establishes synthetic-domain improvement: both new competition scores are pending user uploads. The ResNet 45% result is a reminder not to use clean accuracy as a target-domain guarantee. Both complete submission files contain 51,077 IDs in sample order and integer labels 0–9. No automatic Kaggle upload was made.

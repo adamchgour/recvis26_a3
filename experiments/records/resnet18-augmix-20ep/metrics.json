@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "device": "mps",
+  "subset": false,
+  "validation": {
+    "accuracy": 0.9145,
+    "n": 10000
+  },
+  "elapsed_seconds": 3927.24485920812,
+  "timing_scope": "training_validation_and_test_inference"
+}
