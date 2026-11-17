@@ -41,7 +41,11 @@ Use new output directory names if originals already exist. Default cache locatio
 
 ## Kaggle ledger
 
-No submissions yet. For each eventual upload, record: run name, submission file SHA-256, UTC upload time, public score, and notes. Preserve unsuccessful experiments too; do not retrospectively remove them from the record.
+| Run | Competition accuracy | Rank | Source |
+|---|---:|---:|---|
+| dinov2-s14-full-baseline | approximately 79% | 57th | User-reported on 2026-11-17 |
+
+Exact upload time, Kaggle submission ID, and unrounded score were not supplied. The user also reported approximately 88% immediately above and 98% at the top; these are context, not independently verified results. Preserve unsuccessful experiments alongside successful ones.
 
 ### ResNet sensitivity diagnostics
 
@@ -60,10 +64,30 @@ Run: `dinov2-s14-full-baseline`. Frozen DINOv2 ViT-S/14 (`vit_small_patch14_dino
 
 Executed on the Mac GPU (MPS), batch size 64, seed 42, in 22.6 minutes. The original CPU-only probe was sandbox-limited; MPS is available outside the sandbox.
 
-Generated `runs/dinov2-s14-full-baseline/submission.csv`: all 51,077 test IDs in sample order, integer labels 0–9, verified against saved model scores. SHA-256: `5941101f7bc2b1ce800029f0f4c261df2f8fd6763e6152b71effc3110ab62efb`. No Kaggle upload has been performed; score pending. The CSV and score arrays stay local; metadata and verification are versioned.
+Generated `runs/dinov2-s14-full-baseline/submission.csv`: all 51,077 test IDs in sample order, integer labels 0–9, verified against saved model scores. SHA-256: `5941101f7bc2b1ce800029f0f4c261df2f8fd6763e6152b71effc3110ab62efb`. The user subsequently uploaded this baseline and reported approximately 79% accuracy (57th place). The CSV and score arrays stay local; metadata and verification are versioned.
 
 ```bash
 HF_HUB_OFFLINE=1 python experiment.py --encoder timm --device mps --batch-size 64 --workers 0 --output runs/dinov2-s14-full-baseline --submit
 ```
 
 Use a new output directory when reproducing; use `--device cuda` on the T4 cluster.
+
+## 2026-11-17 — responding to the synthetic-domain gap
+
+The DINOv2 baseline scored 96.79% on source validation but approximately 79% on the competition, a gap of about 17.8 percentage points. This is evidence that clean CIFAR accuracy is an insufficient model-selection criterion for this task, not proof of a particular cause.
+
+Next experiment: frozen OpenCLIP ViT-B/32 (`laion2b_s34b_b79k`) zero-shot classification, using the existing fixed five-template prompt ensemble (photo, drawing, rendering, toy, close-up photo). No CIFAR labels fit the classifier, no target labels are used, and no test-time adaptation is performed. The hypothesis is that broad image-text pretraining transfers better than a classifier fitted to source images; this must be tested through a competition score. The ensemble is selected as a predeclared synthetic-style coverage experiment, not because its clean pilot score was higher (it was slightly lower than photo-only).
+
+### Completed CLIP submission
+
+Run: `clip-zero-full-baseline`. Full validation accuracy: **93.70%** on all 10,000 validation images. No train labels were used for fitting or prompt selection. Executed on MPS in 6.6 minutes, batch size 64, seed 42.
+
+Submission: `runs/clip-zero-full-baseline/submission.csv`, verified to contain all 51,077 test IDs in the expected order and integer labels 0–9. SHA-256: `1d90a3c2401c66ff9da84a4215c0f70f7c6d441f91a6f8f393c52dc657251e4a`. Competition score pending; no upload was performed by the agent.
+
+CLIP and DINOv2 agree on 78.76% of test predictions. Disagreement indicates different predictions, not evidence that either is correct. Despite the lower clean validation accuracy, this submission tests the hypothesis of better synthetic-domain transfer. Record the actual competition result before drawing conclusions.
+
+```bash
+HF_HUB_OFFLINE=1 python experiment.py --encoder clip --method zero-shot --prompts ensemble --device mps --batch-size 64 --workers 0 --output runs/clip-zero-full-baseline --submit
+```
+
+Exact prompt templates, transform, package versions, source and data hashes, validation confusion matrix, and file verification are in `experiments/records/clip-zero-full-baseline/`. The CSV and full score arrays remain local.

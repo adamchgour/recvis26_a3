@@ -1,0 +1,5 @@
+{
+  "compared_run": "dinov2-s14-full-baseline",
+  "test_prediction_agreement": 0.7876147776885878,
+  "note": "Agreement is diagnostic only; hidden test accuracy cannot be computed."
+}
