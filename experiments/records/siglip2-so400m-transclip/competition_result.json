@@ -1,0 +1,9 @@
+{
+  "reported_date": "2026-11-18",
+  "source": "user report",
+  "accuracy": 0.929,
+  "rank_reported": null,
+  "submission_id": null,
+  "submission_sha256": "8ac3d44ea1c33f7bc5e67633ed49acbaf4f2bad1c3570f46f087f6ec07246258",
+  "comparison": "Approximately 1.1 percentage points below the user-reported 94% inductive SO400M baseline."
+}

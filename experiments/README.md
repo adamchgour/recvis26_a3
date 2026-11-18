@@ -143,3 +143,7 @@ Implementation/provenance/license: `third_party/transclip/README.md`. Exact chun
 Validation accuracy: **98.35%**. Runtime: 0.3 minutes. Verified 51,077 predictions in `runs/siglip2-so400m-transclip/submission.csv`. Competition score pending; no target-domain improvement is claimed.
 
 TransCLIP changed 5.01% of the baseline test predictions. Clean validation changed from 97.75% to 98.35%; this is not a competition score. The original 94% submission is preserved.
+
+### TransCLIP competition feedback
+
+User-reported competition accuracy: **92.9%**, approximately **1.1 percentage points below** the SO400M zero-shot baseline (~94%). Clean validation improved from 97.75% to 98.35%, but target performance regressed. Keep the original SO400M submission as the best reported baseline. Do not select this TransCLIP configuration based on its higher clean validation accuracy. The cause is not isolated: incorrect neighborhood propagation, feature-distribution assumptions, and the fixed score scaling are hypotheses, not established explanations. No further adaptation or hyperparameter sweep was launched in response.
