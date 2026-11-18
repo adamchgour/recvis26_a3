@@ -173,3 +173,7 @@ Validation accuracy: **99.08%**. Runtime: 0.0 minutes. Verified 51,077 predictio
 ### Ensemble evaluation and transfer verification
 
 Transferred PE-Core score archives were aligned by ID, and their test argmax predictions exactly match the previously supplied PE-Core submission CSV. Full validation: PE-Core **98.89%**, SO400M **97.75%**, fixed 50/50 normalized ensemble **99.08%**. Models disagree on **5.9949%** of test images; the ensemble changes **2.6509%** of PE predictions. This source-validation improvement is not a competition improvement claim. Verified all 51,077 submission rows. Kaggle score pending. No weights were tuned after observing these results.
+
+### Ensemble competition result
+
+User-reported accuracy: **95.999%** for the fixed PE-Core + SO400M ensemble. This is the best reported result, **+0.619 percentage points** over PE-Core alone (95.38%), approximately **13.4% relative error reduction**. Rank was not supplied. Preserve this exact submission and the fixed normalization/weights as the current competition baseline.

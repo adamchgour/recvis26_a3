@@ -1,0 +1,9 @@
+{
+  "source": "user report",
+  "reported_date": "2026-11-18",
+  "accuracy": 0.95999,
+  "rank_reported": null,
+  "submission_id": null,
+  "submission_sha256": "321a792637a2677ced342883e405168cb6d2ea59e6724046a9df511dc4a0a0c3",
+  "improvement_over_pe_percentage_points": 0.619
+}
