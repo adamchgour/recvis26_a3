@@ -127,3 +127,7 @@ The user reported approximately **90%** for `siglip2-zero-full`, versus CLIP's *
 Model: `ViT-SO400M-14-SigLIP2`, WebLI pretrained, 224px, using the checkpoint's own preprocessing and tokenizer. Source: https://huggingface.co/timm/ViT-SO400M-14-SigLIP2 (Apache-2.0). Larger than the previously tested Base/16 model. Same fixed five-template zero-shot ensemble; no CIFAR fitting. Batch size 16 on MPS to limit memory consumption. Full validation and all test predictions, followed automatically by submission verification and result archiving.
 
 Launch: `bash scripts/run_siglip2_so400m.sh`. Output: `runs/siglip2-so400m-zero-full/submission.csv`. Initial rough runtime estimate: 2–5 hours plus checkpoint download, extrapolated from the 29.7-minute Base/16 run; not a measured SO400M benchmark. Larger does not guarantee a better competition score.
+
+### Completed siglip2-so400m-zero-full
+
+Validation accuracy: **97.75%**. Runtime: 167.8 minutes. Verified 51,077 predictions in `runs/siglip2-so400m-zero-full/submission.csv`. Competition score pending; no target-domain improvement is claimed.

@@ -7,4 +7,5 @@ dinov2-s14-full-baseline,timm,ridge,42,False,10000,0.9679,1358.0861653748434,mps
 resnet18-augmix-20ep,resnet18,supervised,42,False,10000,0.9145,3927.24485920812,mps,3acd1f51df54cba6dc45a9370d706f7beb272c0e
 resnet18-ridge-pilot,resnet18,ridge,42,True,2000,0.8325,341.0187451671809,cpu,92aad957eb112dc99d62038bd2858cab3c14636e
 resnet18-standard-20ep,resnet18,supervised,42,False,10000,0.9111,4029.924050208181,mps,63ff600696d8419995add5a4e192f42cdab1f559
+siglip2-so400m-zero-full,clip,zero-shot,42,False,10000,0.9775,10068.318074624985,mps,ae51018f8920e6c274755a3311b6deaa81ae9bd1
 siglip2-zero-full,clip,zero-shot,42,False,10000,0.9474,1783.0918661251199,mps,331aca274286f106a7bd1c3e2979536efd4d20c8
