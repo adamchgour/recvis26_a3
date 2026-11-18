@@ -151,3 +151,17 @@ User-reported competition accuracy: **92.9%**, approximately **1.1 percentage po
 ## PE-Core cluster competition result
 
 The user reported **95.38%** competition accuracy for the PE-Core-L/14 336px zero-shot submission from Slurm job `1111470` (P100). This is the best reported result so far, approximately **1.38 percentage points above** the rounded SO400M baseline (~94%) and **2.48 points above** SO400M + TransCLIP (92.9%). The submitted command used checkpoint `meta` and the fixed five-template ensemble. Cluster validation metrics, exact runtime, source revision and submission checksum have not been retrieved; these should be imported from the cluster run artifacts rather than inferred. No new experiment was launched in response.
+
+## Prepared PE-Core + SO400M ensemble
+
+Fixed 50/50 blend of saved cosine scores. For each model, subtract each image's mean class score, then divide by the RMS of centered scores measured on the validation split (without using labels). Freeze those scales for test inference. This removes arbitrary model score scale while retaining relative image-to-image margins. It is a heuristic score normalization, not probability calibration. Weights are fixed before evaluating the ensemble; no leaderboard weight sweep is planned. Labels are used only to report validation accuracy. ID sets and validation labels must agree after alignment.
+
+The PE-Core hard-label submission is available locally, but its validation/test score archives still need transferring from the cluster. No ensemble submission or improvement is claimed yet. Run after transfer:
+
+```bash
+python ensemble.py --pe runs/pe-core-l14-1111470
+python scripts/finish_zero_shot_run.py runs/pe-siglip-ensemble
+python scripts/summarize.py
+```
+
+Output: `runs/pe-siglip-ensemble/submission.csv`. Keep the standalone PE-Core 95.38% submission as the current best baseline.
