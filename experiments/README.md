@@ -165,3 +165,11 @@ python scripts/summarize.py
 ```
 
 Output: `runs/pe-siglip-ensemble/submission.csv`. Keep the standalone PE-Core 95.38% submission as the current best baseline.
+
+### Completed pe-siglip-ensemble
+
+Validation accuracy: **99.08%**. Runtime: 0.0 minutes. Verified 51,077 predictions in `runs/pe-siglip-ensemble/submission.csv`. Competition score pending; no target-domain improvement is claimed.
+
+### Ensemble evaluation and transfer verification
+
+Transferred PE-Core score archives were aligned by ID, and their test argmax predictions exactly match the previously supplied PE-Core submission CSV. Full validation: PE-Core **98.89%**, SO400M **97.75%**, fixed 50/50 normalized ensemble **99.08%**. Models disagree on **5.9949%** of test images; the ensemble changes **2.6509%** of PE predictions. This source-validation improvement is not a competition improvement claim. Verified all 51,077 submission rows. Kaggle score pending. No weights were tuned after observing these results.

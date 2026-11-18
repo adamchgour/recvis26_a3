@@ -1,0 +1,51 @@
+{
+  "started_utc": "2026-11-18T22:17:01.527708+00:00",
+  "args": {
+    "pe": "runs/pe-core-l14-1111470",
+    "siglip": "runs/siglip2-so400m-zero-full",
+    "data": "data",
+    "output": "runs/pe-siglip-ensemble",
+    "seed": 42
+  },
+  "command": [
+    "ensemble.py",
+    "--pe",
+    "runs/pe-core-l14-1111470"
+  ],
+  "python": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "packages": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0",
+    "timm": "1.0.31",
+    "open-clip-torch": "4.2.2",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "sentencepiece": "0.2.3"
+  },
+  "git_commit": "407f331fb37eb3da04e0ea25c98ef43ca0519a2b",
+  "git_status": "",
+  "data_sha256": {
+    "runs/pe-core-l14-1111470/validation_scores.npz": "4e125ee55f5ebc0ac080a17f04d8215ccb192d7e40d3a11272b76d9276697637",
+    "runs/pe-core-l14-1111470/test_scores.npz": "d97093a206396a7365f3f09fa1f079ac8aadafff3799334fd86edcb5ce0141a7",
+    "runs/siglip2-so400m-zero-full/validation_scores.npz": "6544724e0a8565ad9d6ba0ca4a35b2bf09dfbc26f9c14727358a65fab240bad3",
+    "runs/siglip2-so400m-zero-full/test_scores.npz": "034e729a13face90d78f3d9f7cc45e4a204d792d893ba4ec47fb8ebe09305c64",
+    "data/sample_submission.csv": "16ded85df3246c46579c9ca717480a203b9dac25fd946558053054fb927a0045"
+  },
+  "source_sha256": {
+    "data.py": "e5a7327679a6cf5fd4034f89ec51aa8efbc81a7aafd7698ddcbc4ced86753614",
+    "ensemble.py": "c3b514f603f345364b7ebb74fda32bb2955060d3f8c1d20eb7443046fa2e8338",
+    "experiment.py": "8cae9c888a897c656b54718e4a2046ec44472e54af5a780c6cae52fff49f15aa",
+    "main.py": "1a78cb79ab1ad374d76b1ce561ba6b76da1769d797bb0357b0776197fbfad83c",
+    "model.py": "89a8eaa0ca5e02fdd5ea3c9d45f0a662ad8966366a65cae6ee6410f74ece3280",
+    "tracking.py": "81164adc9f5d3b123a94c0bfc84c911b5ccfb9ae279ec0b313ef0a559e5f6f9b",
+    "transclip.py": "c336253e5694de860330fe579adf680266b4ad1f4896de131f5d1e8af540b42d",
+    "scripts/audit_data.py": "f967fcd7bb936735f3dadd9c189dd92257e205693cfdcbf63135c1d7d7bd075e",
+    "scripts/download_weights.py": "b58a2ab63905d8ea605538d9566701850dea09d9d0b5b241e55c0acd7a1edce9",
+    "scripts/finish_zero_shot_run.py": "7e4a45a3dd3a90a677c32ac96fbec84e1a38db4e9def79afcf057d1fabb89d82",
+    "scripts/summarize.py": "f94da2f9969b13db4897a6d1da81942ed483e2c57fd2bbfe6d5cba0ac8e82571"
+  }
+}
