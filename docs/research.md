@@ -1,5 +1,7 @@
 # Research and experiment priorities
 
+**Latest review:** [Next-stage research after 95.999%](next-stage-research.md) supersedes the initial priorities below and covers PE-Core, efficient fine-tuning, target adaptation, and the actual P100 hardware. The following is the historical starting plan.
+
 Reviewed 2026-11-17. There is no established public SOTA for this private synthetic test set. Results on ImageNet shifts or CIFAR-10-C motivate hypotheses; they do not establish a ranking here. Clean validation is source-domain accuracy, not an estimate of synthetic-domain accuracy.
 
 | Priority | Approach | Why test it | Compute and status |

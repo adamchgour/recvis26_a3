@@ -177,3 +177,7 @@ Transferred PE-Core score archives were aligned by ID, and their test argmax pre
 ### Ensemble competition result
 
 User-reported accuracy: **95.999%** for the fixed PE-Core + SO400M ensemble. This is the best reported result, **+0.619 percentage points** over PE-Core alone (95.38%), approximately **13.4% relative error reduction**. Rank was not supplied. Preserve this exact submission and the fixed normalization/weights as the current competition baseline.
+
+### Leaderboard context and next-stage research
+
+The user subsequently reported rank **30**, with the leader at approximately **99%**. These are user-reported snapshots, not independently verified leaderboard data. [Next-stage research](../docs/next-stage-research.md) proposes PE-Core-G inference, regularized PE-L projection training, conservative LoRA/WiSE-FT, and a conditional target-domain teacher-student experiment. It distinguishes literature evidence from competition hypotheses and gives provisional P100 allocation budgets. No new training or submission was launched during this review.
