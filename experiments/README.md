@@ -147,3 +147,7 @@ TransCLIP changed 5.01% of the baseline test predictions. Clean validation chang
 ### TransCLIP competition feedback
 
 User-reported competition accuracy: **92.9%**, approximately **1.1 percentage points below** the SO400M zero-shot baseline (~94%). Clean validation improved from 97.75% to 98.35%, but target performance regressed. Keep the original SO400M submission as the best reported baseline. Do not select this TransCLIP configuration based on its higher clean validation accuracy. The cause is not isolated: incorrect neighborhood propagation, feature-distribution assumptions, and the fixed score scaling are hypotheses, not established explanations. No further adaptation or hyperparameter sweep was launched in response.
+
+## PE-Core cluster competition result
+
+The user reported **95.38%** competition accuracy for the PE-Core-L/14 336px zero-shot submission from Slurm job `1111470` (P100). This is the best reported result so far, approximately **1.38 percentage points above** the rounded SO400M baseline (~94%) and **2.48 points above** SO400M + TransCLIP (92.9%). The submitted command used checkpoint `meta` and the fixed five-template ensemble. Cluster validation metrics, exact runtime, source revision and submission checksum have not been retrieved; these should be imported from the cluster run artifacts rather than inferred. No new experiment was launched in response.

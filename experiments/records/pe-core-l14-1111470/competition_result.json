@@ -1,0 +1,15 @@
+{
+  "reported_date": "2026-11-18",
+  "source": "user report",
+  "accuracy": 0.9538,
+  "model": "PE-Core-L-14-336",
+  "pretrained": "meta",
+  "method": "zero-shot",
+  "prompts": "ensemble",
+  "slurm_job_id": "1111470",
+  "gpu": "Tesla P100-PCIE-16GB",
+  "cluster_run_path": "/home/infres/achgour-23/3A/recvis26_a3/runs/pe-core-l14-1111470",
+  "rank_reported": null,
+  "submission_sha256": null,
+  "notes": "Executed on user cluster. Local assistant has not retrieved run metadata, validation metrics or submission file. No local verification claimed."
+}
