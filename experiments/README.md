@@ -131,3 +131,15 @@ Launch: `bash scripts/run_siglip2_so400m.sh`. Output: `runs/siglip2-so400m-zero-
 ### Completed siglip2-so400m-zero-full
 
 Validation accuracy: **97.75%**. Runtime: 167.8 minutes. Verified 51,077 predictions in `runs/siglip2-so400m-zero-full/submission.csv`. Competition score pending; no target-domain improvement is claimed.
+
+## 2026-11-18 — TransCLIP on SO400M
+
+User reported approximately **94%** competition accuracy for SO400M (exact score/rank unspecified). Preserve this inductive baseline. Apply the official TransCLIP zero-shot update equations to its cached normalized image features and text prototypes, with fixed upstream defaults; no hyperparameter search and no image re-encoding. Validation and test are adapted separately. Validation labels are used only after inference to measure accuracy. Test labels are never accessed; class count comes from the ten text prototypes. The method explicitly uses unlabeled target images jointly; the supplied starter does not expressly prohibit this, but full competition-specific transduction restrictions have not been independently verified. Confirm eligibility before uploading if additional rules apply.
+
+Implementation/provenance/license: `third_party/transclip/README.md`. Exact chunked neighbor search avoids allocating a full 51,077-square similarity matrix (~10.4 GB float32). Similarities use MPS; sparse updates use CPU. Output: `runs/siglip2-so400m-transclip/submission.csv`. No performance gain is assumed in advance.
+
+### Completed siglip2-so400m-transclip
+
+Validation accuracy: **98.35%**. Runtime: 0.3 minutes. Verified 51,077 predictions in `runs/siglip2-so400m-transclip/submission.csv`. Competition score pending; no target-domain improvement is claimed.
+
+TransCLIP changed 5.01% of the baseline test predictions. Clean validation changed from 97.75% to 98.35%; this is not a competition score. The original 94% submission is preserved.

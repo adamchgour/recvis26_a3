@@ -1,0 +1,5 @@
+{
+  "baseline": "runs/siglip2-so400m-zero-full",
+  "adaptation": "TransCLIP-ZS",
+  "feature_extraction_reused": true
+}
