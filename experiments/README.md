@@ -201,3 +201,7 @@ The P100 job completed in 1h 11m 42s (Slurm elapsed). All five CSVs were verifie
 Each shift diagnostic uses 1,000 CIFAR validation images. The fixed 25% update on 500 examples per class changes 0.19% of test predictions compared with the frozen reference. Competition accuracy remains unknown. The PE-G artifacts were not available locally for this comparison.
 
 The user reported **95.484%** on Kaggle for the 500-per-class, 25% update CSV. It scored **+0.104 percentage points** versus the earlier standalone PE-L submission (95.38%) and **−0.515 points** versus the best PE-L + SigLIP blend (95.999%). The original PE-L used a different inference path, so the standalone comparison does not isolate the effect of the projection update. The frozen reference from this job has no reported competition score.
+
+### Next experiment after the projection result
+
+The [routed verifier research note](../docs/routed-verifier-research.md) records a CPU analysis of existing scores. The lowest-margin 500 clean validation examples contained 78 of the current ensemble's 92 errors. The top three contained the true class in 76 of those 78 cases. The same margin threshold routes 6,572 unlabeled synthetic images. The next proposed method is an open Qwen3-VL verifier on that subset, with a horizontal-flip control and a net corrections gate on held-out diagnostics. No new checkpoint inference was run for this review.
