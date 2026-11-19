@@ -76,6 +76,8 @@ See [experiment log](experiments/README.md), [results](experiments/results.csv),
 
 ## Cluster and GitHub
 
+For the PE-Core-G and PE-Core-L projection runs, use the [P100 Slurm guide](docs/cluster-next-stage.md) and its pinned dependencies.
+
 `scripts/cluster.slurm` is a one-GPU template; adapt account/partition and environment to your site before using `sbatch`. A T4 is sufficient for small/base frozen-feature trials. No cluster connection or job submission is configured yet.
 
 Project repository: [adamchgour/recvis26_a3](https://github.com/adamchgour/recvis26_a3) (private). `origin` points to this repository; `upstream` preserves the course starter. GitHub CI runs data-free tests and does not download pretrained weights. The original MIT license and course attribution are preserved.

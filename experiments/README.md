@@ -181,3 +181,7 @@ User-reported accuracy: **95.999%** for the fixed PE-Core + SO400M ensemble. Thi
 ### Leaderboard context and next-stage research
 
 The user subsequently reported rank **30**, with the leader at approximately **99%**. These are user-reported snapshots, not independently verified leaderboard data. [Next-stage research](../docs/next-stage-research.md) proposes PE-Core-G inference, regularized PE-L projection training, conservative LoRA/WiSE-FT, and a conditional target-domain teacher-student experiment. It distinguishes literature evidence from competition hypotheses and gives provisional P100 allocation budgets. No new training or submission was launched during this review.
+
+## Next-stage implementation: PE-G and PE-L projection pilots
+
+Implemented `pe_stage.py`, P100 preflight/download utility and two Slurm launchers; commands and exact protocol are in [the cluster guide](../docs/cluster-next-stage.md). The giant run is zero-shot; projection pilots use 16 and 500 labeled source examples per class, frozen image/text encoders and bias, an initialization penalty, and a fixed 25% weight update. No clean-validation candidate selection or target fitting is performed. Cache blocks are resumable and keyed by data/source hashes, model, preprocessing, package versions and precision. Local fixture tests check pipeline behavior; no new cluster results or competition improvement are claimed.
