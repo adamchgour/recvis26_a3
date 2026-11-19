@@ -199,3 +199,5 @@ The P100 job completed in 1h 11m 42s (Slurm elapsed). All five CSVs were verifie
 | 500 per class, full update | 98.94% | 96.6% | 96.2% | 331 |
 
 Each shift diagnostic uses 1,000 CIFAR validation images. The fixed 25% update on 500 examples per class changes 0.19% of test predictions compared with the frozen reference. Competition accuracy remains unknown. The PE-G artifacts were not available locally for this comparison.
+
+The user reported **95.484%** on Kaggle for the 500-per-class, 25% update CSV. It scored **+0.104 percentage points** versus the earlier standalone PE-L submission (95.38%) and **−0.515 points** versus the best PE-L + SigLIP blend (95.999%). The original PE-L used a different inference path, so the standalone comparison does not isolate the effect of the projection update. The frozen reference from this job has no reported competition score.

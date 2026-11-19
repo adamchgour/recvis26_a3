@@ -1,0 +1,15 @@
+{
+  "source": "user report",
+  "reported_date": "2026-11-19",
+  "accuracy": 0.95484,
+  "model": "PE-Core-L-14-336",
+  "method": "regularized visual projection with fixed weight interpolation",
+  "shots_per_class": 500,
+  "interpolation_alpha": 0.25,
+  "slurm_job_id": "1112653",
+  "rank_reported": null,
+  "submission_id": null,
+  "submission_sha256": "5259fce6558fbbb4c5c48ff46793bf84f9e86f9a30e0a5f94b54af63b554d67f",
+  "delta_from_earlier_pe_l_zero_shot_percentage_points": 0.104,
+  "delta_from_best_ensemble_percentage_points": -0.515
+}
