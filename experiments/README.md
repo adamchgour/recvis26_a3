@@ -185,3 +185,17 @@ The user subsequently reported rank **30**, with the leader at approximately **9
 ## Next-stage implementation: PE-G and PE-L projection pilots
 
 Implemented `pe_stage.py`, P100 preflight/download utility and two Slurm launchers; commands and exact protocol are in [the cluster guide](../docs/cluster-next-stage.md). The giant run is zero-shot; projection pilots use 16 and 500 labeled source examples per class, frozen image/text encoders and bias, an initialization penalty, and a fixed 25% weight update. No clean-validation candidate selection or target fitting is performed. Cache blocks are resumable and keyed by data/source hashes, model, preprocessing, package versions and precision. Local fixture tests check pipeline behavior; no new cluster results or competition improvement are claimed.
+
+### Completed PE-L projection pilots (Slurm 1112653)
+
+The P100 job completed in 1h 11m 42s (Slurm elapsed). All five CSVs were verified locally against the 51,077 sample IDs and their saved score archives.
+
+| PE-L candidate | Clean | Posterized | Blur | Test changes versus same-run frozen PE-L |
+|---|---:|---:|---:|---:|
+| Frozen reference | 98.88% | 96.1% | 95.9% | 0 |
+| 16 per class, 25% update | 98.88% | 96.4% | 95.4% | 259 |
+| 500 per class, 25% update | 98.95% | 96.3% | 96.1% | 98 |
+| 16 per class, full update | 98.68% | 96.3% | 95.0% | 935 |
+| 500 per class, full update | 98.94% | 96.6% | 96.2% | 331 |
+
+Each shift diagnostic uses 1,000 CIFAR validation images. The fixed 25% update on 500 examples per class changes 0.19% of test predictions compared with the frozen reference. Competition accuracy remains unknown. The PE-G artifacts were not available locally for this comparison.
