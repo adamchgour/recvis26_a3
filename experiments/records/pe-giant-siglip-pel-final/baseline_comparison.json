@@ -1,0 +1,12 @@
+{
+  "validation": {
+    "rows": 10000,
+    "changed": 15,
+    "fixes": 10,
+    "regressions": 4
+  },
+  "test": {
+    "rows": 51077,
+    "changed": 256
+  }
+}
