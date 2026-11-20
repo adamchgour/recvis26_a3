@@ -1,0 +1,9 @@
+{
+  "rows": 51077,
+  "ids_match_sample": true,
+  "integer_labels_0_to_9": true,
+  "predictions_match_saved_scores": true,
+  "submission_sha256": "fc1cea1414ea6c06fbc458f7f122bc7c636b768ece3939fdd05295c12ee46b0d",
+  "kaggle_uploaded": true,
+  "kaggle_upload_source": "user report"
+}

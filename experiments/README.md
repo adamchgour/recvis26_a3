@@ -208,4 +208,8 @@ The [routed verifier research note](../docs/routed-verifier-research.md) records
 
 ### Completed PE-Core-G zero-shot inference (Slurm 1112660)
 
-The cluster log supplied by the user reports **99.40% clean validation accuracy** and a completed CSV at `runs/pe-giant-1112660/submission.csv`. This is 0.51 percentage points above the earlier PE-Core-L zero-shot result on clean CIFAR. The competition score and local artifact verification are pending. Once the score archives arrive, compare standalone PE-G with the fixed 50/50 normalized blend of PE-G and the existing SigLIP 2 SO400M scores.
+PE-G reached **99.40% clean validation accuracy** and a user-reported **96.632% competition accuracy**. This is 1.252 percentage points above standalone PE-L and 0.633 points above the previous best, the PE-L + SigLIP ensemble. Runtime was 637.5 minutes in the P100 runner. The transferred CSV was verified against the saved scores and all 51,077 sample IDs.
+
+### Completed pe-giant-siglip-1112660
+
+Reused the PE-G and SigLIP 2 SO400M score archives. Fixed 50/50 weighting with centered scores and per-model RMS normalization from clean validation, using the same protocol as the PE-L ensemble. Clean validation was **99.40%** for both standalone PE-G and the blend. The blend fixes 25 clean predictions and introduces 25 errors. It changes 944 of 51,077 synthetic predictions (1.85%) relative to PE-G. Verified `runs/pe-giant-siglip-1112660/submission.csv` against its scores and the sample submission. Competition score pending.

@@ -1,0 +1,14 @@
+{
+  "source": "user report",
+  "reported_date": "2026-11-20",
+  "accuracy": 0.96632,
+  "model": "PE-Core-bigG-14-448",
+  "method": "zero-shot",
+  "pretrained": "meta",
+  "slurm_job_id": "1112660",
+  "submission_sha256": "fc1cea1414ea6c06fbc458f7f122bc7c636b768ece3939fdd05295c12ee46b0d",
+  "rank_reported": null,
+  "submission_id": null,
+  "delta_from_pe_l_percentage_points": 1.252,
+  "delta_from_previous_best_percentage_points": 0.633
+}

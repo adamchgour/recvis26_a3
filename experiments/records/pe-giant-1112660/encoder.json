@@ -1,0 +1,16 @@
+{
+  "model": "PE-Core-bigG-14-448",
+  "pretrained": "meta",
+  "prompts": [
+    "a photo of a {}.",
+    "a drawing of a {}.",
+    "a rendering of a {}.",
+    "a toy {}.",
+    "a close-up photo of a {}."
+  ],
+  "preprocess": "Compose(\n    Resize(size=(448, 448), interpolation=bilinear, max_size=None, antialias=True)\n    <function _convert_to_rgb at 0x7f8bc0360fe0>\n    ToTensor()\n    Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))\n)",
+  "precision": "torch.float16",
+  "logit_scale": 99.8286361694336,
+  "projection": "Linear(in_features=1536, out_features=1280, bias=True)",
+  "device": "cuda"
+}
