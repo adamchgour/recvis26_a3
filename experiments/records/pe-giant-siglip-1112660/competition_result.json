@@ -1,0 +1,15 @@
+{
+  "source": "user report",
+  "reported_date": "2026-11-20",
+  "accuracy": 0.96874,
+  "method": "50/50 centered RMS-normalized score ensemble",
+  "members": [
+    "PE-Core-bigG-14-448",
+    "ViT-SO400M-14-SigLIP2"
+  ],
+  "submission_sha256": "48f5d9a52946bf88e6f793e4912325cd64de18753c77a1e1716098e93dcd3755",
+  "rank_reported": null,
+  "submission_id": null,
+  "delta_from_pe_g_percentage_points": 0.242,
+  "delta_from_pe_l_ensemble_percentage_points": 0.875
+}

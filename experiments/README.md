@@ -212,4 +212,6 @@ PE-G reached **99.40% clean validation accuracy** and a user-reported **96.632% 
 
 ### Completed pe-giant-siglip-1112660
 
-Reused the PE-G and SigLIP 2 SO400M score archives. Fixed 50/50 weighting with centered scores and per-model RMS normalization from clean validation, using the same protocol as the PE-L ensemble. Clean validation was **99.40%** for both standalone PE-G and the blend. The blend fixes 25 clean predictions and introduces 25 errors. It changes 944 of 51,077 synthetic predictions (1.85%) relative to PE-G. Verified `runs/pe-giant-siglip-1112660/submission.csv` against its scores and the sample submission. Competition score pending.
+Reused the PE-G and SigLIP 2 SO400M score archives. Fixed 50/50 weighting with centered scores and per-model RMS normalization from clean validation, using the same protocol as the PE-L ensemble. Clean validation was **99.40%** for both standalone PE-G and the blend. The blend fixes 25 clean predictions and introduces 25 errors. It changes 944 of 51,077 synthetic predictions (1.85%) relative to PE-G. Verified `runs/pe-giant-siglip-1112660/submission.csv` against its scores and the sample submission.
+
+The user reported **96.874% on Kaggle**, a new best. The blend gains 0.242 percentage points over PE-G alone and 0.875 points over the older PE-L + SigLIP ensemble. Recomputing the verifier diagnostic for this baseline puts 56 of 60 clean errors among the 500 lowest-margin cases and routes 6,234 synthetic test images at the same score threshold.

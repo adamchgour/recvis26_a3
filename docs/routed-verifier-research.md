@@ -1,5 +1,7 @@
 # Next experiment after PE-L projection adaptation
 
+**Update, 2026-11-20.** The best reported submission is now the fixed PE-G + SigLIP 2 SO400M blend at **96.874%**. Using this blend's clean fifth-percentile score margin (0.857399), the lowest-margin 500 validation examples contain 56 of the 60 clean errors. The true class is in the top three for 50 of those 56. This threshold routes 6,234 of 51,077 synthetic images (12.2%). Use the new blend as the verifier baseline. The older PE-L statistics below are retained for comparison.
+
 Reviewed 2026-11-19. The best reported Kaggle score is **95.999%** from PE-L + SigLIP 2 SO400M. The PE-L projection pilot scored **95.484%**. It changed only 98 of 51,077 test predictions relative to the frozen PE-L from the same run. The PE-G test scores have yet to be imported. Keep PE-G standalone versus the fixed PE-G + SO400M blend as the pending encoder comparison.
 
 ## Recommendation

@@ -4,5 +4,6 @@
   "integer_labels_0_to_9": true,
   "predictions_match_saved_scores": true,
   "submission_sha256": "48f5d9a52946bf88e6f793e4912325cd64de18753c77a1e1716098e93dcd3755",
-  "kaggle_uploaded": false
+  "kaggle_uploaded": true,
+  "kaggle_upload_source": "user report"
 }
