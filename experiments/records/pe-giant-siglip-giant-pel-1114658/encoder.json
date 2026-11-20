@@ -1,0 +1,12 @@
+{
+  "members": [
+    "runs/pe-giant-1112660",
+    "runs/siglip-giant-1114658",
+    "runs/pe-core-l14-1111470"
+  ],
+  "weights": [
+    0.425,
+    0.425,
+    0.15
+  ]
+}

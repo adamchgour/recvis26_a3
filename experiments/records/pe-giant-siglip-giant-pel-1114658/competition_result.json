@@ -1,0 +1,13 @@
+{
+  "source": "user report",
+  "reported_date": "2026-11-20",
+  "accuracy": 0.96952,
+  "slurm_job_id": "1114658",
+  "submission_sha256": "24e0d76c82d073f993cf96dd8b598bc56a137896947dbdb1ae24f54e0a452a56",
+  "weights": {
+    "pe_g": 0.425,
+    "siglip2_giant": 0.425,
+    "pe_l": 0.15
+  },
+  "delta_from_previous_best_percentage_points": 0.026
+}

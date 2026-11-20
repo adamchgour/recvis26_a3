@@ -224,4 +224,6 @@ Reused cached scores with fixed weights: 42.5% PE-G, 42.5% SigLIP 2 SO400M, and 
 
 With about 13 hours remaining at the time of planning, replace SO400M with SigLIP 2 g-opt/16 at 256px. Reuse both PE archives and the same fixed 42.5/42.5/15 weighting. The [Slurm job](../scripts/siglip_giant.slurm) produces standalone SigLIP and the single planned three-model candidate. This compares checkpoints with native preprocessing. [SigLIP 2 model card](https://huggingface.co/timm/ViT-gopt-16-SigLIP2-256)
 
-Slurm job `1114658` completed. The user-supplied log shows 51,077 test images at 11.9 images/s, **98.78% clean validation** for SigLIP 2 Giant alone, and **99.46% clean validation** for the three-model blend. The final CSV is `runs/pe-giant-siglip-giant-pel-1114658/submission.csv`. Kaggle score and transfer verification are pending.
+Slurm job `1114658` completed. The user-supplied log shows 51,077 test images at 11.9 images/s, **98.78% clean validation** for SigLIP 2 Giant alone, and **99.46% clean validation** for the three-model blend. Compared with the SO400M blend, the Giant blend fixes 15 clean validation predictions, introduces 15 errors, and changes 710 test predictions. The transferred CSV at `runs/pe-giant-siglip-giant-pel-1114658/submission.csv` matches the saved scores and all 51,077 sample IDs.
+
+User-reported Kaggle accuracy: **96.952%**, up 0.026 percentage points from the 96.926% SO400M blend. This is the highest reported score in the experiment log.
