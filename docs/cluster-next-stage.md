@@ -85,3 +85,24 @@ This uses the same fixed 50/50 normalized score blend as the existing 95.999% ba
 ## Verification
 
 Local CPU tests cover both command-line modes, shift diagnostics, submission ordering, score agreement, and cache recovery and reuse. Shape checks with the pinned OpenCLIP and timm packages confirm that both PE models have the expected visual projection layout. Checkpoint inference, throughput and peak CUDA memory will be measured on the cluster.
+
+## SigLIP 2 Giant at 256px
+
+Run from the cluster checkout. Keep the PyTorch CUDA build from the PE jobs and install the SigLIP tokenizer dependencies. The two PE run directories must contain their validation and test scores.
+
+```bash
+cd ~/3A/recvis26_a3
+git pull --ff-only
+source .venv/bin/activate
+python -m pip install -r requirements-cluster-pe.txt 'transformers==4.57.6' 'sentencepiece==0.2.3'
+sbatch scripts/siglip_giant.slurm
+```
+
+The job uses cluster cache `.cache/huggingface`. On its first run it downloads one ~7.49 GB checkpoint and the tokenizer. If only the login node has network access, prefetch before submitting.
+
+```bash
+HF_HOME="$PWD/.cache/huggingface" python scripts/pe_preflight.py \
+  --model ViT-gopt-16-SigLIP2-256 --weights webli --download-only
+```
+
+The planned CSV is `runs/pe-giant-siglip-giant-pel-JOBID/submission.csv`. It weights PE-G and SigLIP Giant at 42.5% each and frozen PE-L at 15%. The standalone SigLIP artifact is `runs/siglip-giant-JOBID/submission.csv`. Monitor `siglip-giant-JOBID.log` for measured throughput. The GPU allocation limit is eight hours. If either PE score directory has a different name, pass its path with `PE_G_RUN` or `PE_L_RUN` in the environment at submission time. The checkpoint uses WebLI weights and native 256px preprocessing. [Model card](https://huggingface.co/timm/ViT-gopt-16-SigLIP2-256)

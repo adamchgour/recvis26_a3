@@ -1,0 +1,12 @@
+{
+  "source": "user report",
+  "reported_date": "2026-11-20",
+  "accuracy": 0.96926,
+  "weights": {
+    "pe_g": 0.425,
+    "siglip2_so400m": 0.425,
+    "pe_l": 0.15
+  },
+  "submission_sha256": "b8e61164e8072a78a96fae989d5236130cc69fd1b0659a270204d6ad407de6b8",
+  "delta_from_previous_best_percentage_points": 0.052
+}

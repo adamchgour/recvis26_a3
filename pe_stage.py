@@ -1,4 +1,4 @@
-"""PE giant inference and regularized PE-L visual-projection pilots.
+"""Large vision-language model inference and regularized PE-L projection pilots.
 
 Projector training is inspired by ProLIP, not a paper reproduction. Only labeled
 source features fit the projection. Fixed 0.25 weight interpolation is not selected
@@ -24,6 +24,12 @@ from data import CLASS_NAMES, NpzImageDataset
 from experiment import PROMPTS, ProxyTransform, metrics, save_submission
 from tracking import sha256, start_run, write_json
 
+MODELS = {
+    'giant': ('PE-Core-bigG-14-448', 'meta'),
+    'siglip-giant': ('ViT-gopt-16-SigLIP2-256', 'webli'),
+    'projector': ('PE-Core-L-14-336', 'meta'),
+}
+
 
 def balanced_indices(labels, shots, seed):
     rng = np.random.default_rng(seed)
@@ -43,11 +49,11 @@ def preprojection(visual, images):
     return visual.trunk.forward_head(tokens, pre_logits=True)
 
 
-def load_pe(name, device):
+def load_vlm(name, weights, device):
     import open_clip
     # Keep the image tower on CPU while computing text. Never place both towers
     # of the giant model on the GPU together. P100 supports FP16, not BF16.
-    model, _, transform = open_clip.create_model_and_transforms(name, pretrained='meta', device='cpu')
+    model, _, transform = open_clip.create_model_and_transforms(name, pretrained=weights, device='cpu')
     model.eval().requires_grad_(False)
     tokenizer = open_clip.get_tokenizer(name)
     model.text.to(device)
@@ -85,7 +91,7 @@ def extract(a, split, visual, transform, device, metadata, *, proxy=None):
     # The transform wrapper has no stable repr. Record its kind and the actual
     # preprocessing pipeline separately.
     preprocess = transform.preprocess if proxy else transform
-    spec = dict(model=a.model, weights='meta', split=split, proxy=proxy, representation=a.mode,
+    spec = dict(model=a.model, weights=a.weights, split=split, proxy=proxy, representation=a.mode,
                 indices_sha256=hashlib.sha256(indices.tobytes()).hexdigest(),
                 data=metadata['data_sha256'][str(a.data / f'{split}.npz')],
                 source={p: metadata['source_sha256'][p] for p in ('pe_stage.py', 'data.py', 'experiment.py')},
@@ -198,7 +204,7 @@ def emit(output, a, validation, test, val_scores, test_scores, info):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--mode', choices=['giant', 'projector'], required=True)
+    p.add_argument('--mode', choices=MODELS, required=True)
     p.add_argument('--data', type=Path, default=Path('data'))
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--cache', type=Path, default=Path('.cache/pe-stage'))
@@ -217,7 +223,7 @@ def main():
         p.error('Invalid experiment settings')
     if a.proxies and a.mode != 'projector':
         p.error('--proxies is supported for projector mode')
-    a.model = 'PE-Core-bigG-14-448' if a.mode == 'giant' else 'PE-Core-L-14-336'
+    a.model, a.weights = MODELS[a.mode]
     torch.set_num_threads(4)
     torch.manual_seed(a.seed)
     device = torch.device(a.device)
@@ -225,8 +231,8 @@ def main():
     metadata = start_run(a.output, a, [a.data / f'{s}.npz' for s in splits] + [a.data / 'sample_submission.csv'])
     started = time.monotonic()
     try:
-        visual, transform, text, initial, scale = load_pe(a.model, device)
-        write_json(a.output / 'encoder.json', dict(model=a.model, pretrained='meta', prompts=PROMPTS,
+        visual, transform, text, initial, scale = load_vlm(a.model, a.weights, device)
+        write_json(a.output / 'encoder.json', dict(model=a.model, pretrained=a.weights, prompts=PROMPTS,
                    preprocess=repr(transform), precision=str(next(visual.parameters()).dtype),
                    logit_scale=scale, projection=str(initial), device=str(device)))
         data = {s: extract(a, s, visual, transform, device, metadata) for s in splits}
@@ -237,9 +243,10 @@ def main():
         if device.type == 'cuda':
             torch.cuda.empty_cache()
         validation, test = data['validation'], data['test']
-        if a.mode == 'giant':
+        if a.mode != 'projector':
+            method = 'PE-G zero-shot' if a.mode == 'giant' else 'SigLIP 2 Giant zero-shot'
             emit(a.output, a, validation, test, validation[0] @ text.numpy().T,
-                 test[0] @ text.numpy().T, dict(method='PE-G zero-shot', elapsed_seconds=time.monotonic()-started))
+                 test[0] @ text.numpy().T, dict(method=method, elapsed_seconds=time.monotonic()-started))
         else:
             baseline = [project_scores(data[s][0], initial, text) for s in ('validation', 'test')]
             emit(a.output / 'zero-shot', a, validation, test, *baseline, dict(

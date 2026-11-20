@@ -218,8 +218,8 @@ The user reported **96.874% on Kaggle**, a new best. The blend gains 0.242 perce
 
 ### Final-day PE-G + SigLIP + PE-L blend
 
-The user reported the competition closes on 2026-11-20. Reused cached scores with fixed weights: 42.5% PE-G, 42.5% SigLIP 2 SO400M, and 15% frozen PE-L. Centered scores and validation RMS normalization match the previous blend protocol. Clean validation went from **99.40% to 99.46%** (10 fixes and 4 new errors), and 256 of 51,077 test predictions changed. The candidate CSV was verified against the full ID list and its score archive. Kaggle score pending. The Qwen verifier remains a follow-up experiment.
+Reused cached scores with fixed weights: 42.5% PE-G, 42.5% SigLIP 2 SO400M, and 15% frozen PE-L. Centered scores and validation RMS normalization match the previous blend protocol. Clean validation went from **99.40% to 99.46%** (10 fixes and 4 new errors), and 256 of 51,077 test predictions changed. The candidate CSV was verified against the full ID list and its score archive. The user reported a new best Kaggle score of **96.926%**, up 0.052 percentage points from the previous best.
 
-### Completed pe-giant-siglip-pel-final
+### SigLIP 2 Giant checkpoint comparison
 
-Validation accuracy: **99.46%**. Runtime: 0.0 minutes. Verified 51,077 predictions in `runs/pe-giant-siglip-pel-final/submission.csv`. Competition score pending; no target-domain improvement is claimed.
+With about 13 hours remaining at the time of planning, replace SO400M with SigLIP 2 g-opt/16 at 256px. Reuse both PE archives and the same fixed 42.5/42.5/15 weighting. The [Slurm job](../scripts/siglip_giant.slurm) produces standalone SigLIP and the single planned three-model candidate. This compares checkpoints with native preprocessing. The cluster run is pending. [SigLIP 2 model card](https://huggingface.co/timm/ViT-gopt-16-SigLIP2-256)

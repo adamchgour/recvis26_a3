@@ -62,7 +62,7 @@ def test_fit_preserves_original_bias_and_learns():
         torch.testing.assert_close(v, before[k])
 
 
-@pytest.mark.parametrize('mode', ['giant', 'projector'])
+@pytest.mark.parametrize('mode', ['giant', 'siglip-giant', 'projector'])
 def test_stage_cli_outputs_and_reuses_cache(tmp_path, monkeypatch, mode):
     rng = np.random.default_rng(42)
     data = tmp_path / 'data'
@@ -76,7 +76,7 @@ def test_stage_cli_outputs_and_reuses_cache(tmp_path, monkeypatch, mode):
     visual = TinyVisual().eval().requires_grad_(False)
     initial = copy.deepcopy(visual.trunk.head)
     text = torch.nn.functional.normalize(torch.randn(10, 8), dim=-1)
-    monkeypatch.setattr(pe_stage, 'load_pe', lambda *args: (visual, ToTensor(), text, initial, 10.))
+    monkeypatch.setattr(pe_stage, 'load_vlm', lambda *args: (visual, ToTensor(), text, initial, 10.))
     base_args = ['pe_stage.py', '--mode', mode, '--device', 'cpu', '--data', str(data),
                  '--cache', str(tmp_path / 'cache'), '--workers', '0', '--batch-size', '8',
                  '--source-shots', '20', '--steps', '2']
@@ -88,7 +88,7 @@ def test_stage_cli_outputs_and_reuses_cache(tmp_path, monkeypatch, mode):
         monkeypatch.setattr(sys, 'argv', base_args + ['--output', str(output)])
         pe_stage.main()
         assert json.loads((output / 'completion.json').read_text())['status'] == 'completed'
-        candidates = [output] if mode == 'giant' else [output / 'zero-shot', output / 'shots-16', output / 'shots-20']
+        candidates = [output] if mode != 'projector' else [output / 'zero-shot', output / 'shots-16', output / 'shots-20']
         for candidate in candidates:
             csv = pd.read_csv(candidate / 'submission.csv')
             assert csv.id.tolist() == list(range(110, 99, -1))

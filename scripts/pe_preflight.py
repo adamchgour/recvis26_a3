@@ -9,13 +9,15 @@ import open_clip
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--data', type=Path, default=Path('data'))
 p.add_argument('--model', required=True)
+p.add_argument('--weights', default='meta', help='OpenCLIP checkpoint tag')
 p.add_argument('--download-only', action='store_true')
 a = p.parse_args()
-config = open_clip.get_pretrained_cfg(a.model, 'meta')
+config = open_clip.get_pretrained_cfg(a.model, a.weights)
 if not config:
-    raise RuntimeError('PE model missing from OpenCLIP; install the versions in docs/cluster-next-stage.md')
+    raise RuntimeError(f'OpenCLIP does not register {a.model} with checkpoint tag {a.weights}')
 if a.download_only:
     from open_clip.pretrained import download_pretrained
+    open_clip.get_tokenizer(a.model)(['a photo of a cat.'])
     print('Downloading', a.model, flush=True)
     print(download_pretrained(config), flush=True)
 else:
