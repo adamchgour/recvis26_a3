@@ -205,3 +205,7 @@ The user reported **95.484%** on Kaggle for the 500-per-class, 25% update CSV. I
 ### Next experiment after the projection result
 
 The [routed verifier research note](../docs/routed-verifier-research.md) records a CPU analysis of existing scores. The lowest-margin 500 clean validation examples contained 78 of the current ensemble's 92 errors. The top three contained the true class in 76 of those 78 cases. The same margin threshold routes 6,572 unlabeled synthetic images. The next proposed method is an open Qwen3-VL verifier on that subset, with a horizontal-flip control and a net corrections gate on held-out diagnostics. No new checkpoint inference was run for this review.
+
+### Completed PE-Core-G zero-shot inference (Slurm 1112660)
+
+The cluster log supplied by the user reports **99.40% clean validation accuracy** and a completed CSV at `runs/pe-giant-1112660/submission.csv`. This is 0.51 percentage points above the earlier PE-Core-L zero-shot result on clean CIFAR. The competition score and local artifact verification are pending. Once the score archives arrive, compare standalone PE-G with the fixed 50/50 normalized blend of PE-G and the existing SigLIP 2 SO400M scores.
